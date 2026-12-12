@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/healthz",
+      "destination": "https://jolies-pizza.onrender.com/healthz"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "https://jolies-pizza.onrender.com/api/:path*"
+    },
+    {
+      "source": "/",
+      "destination": "/login.html"
+    }
+  ]
+}
