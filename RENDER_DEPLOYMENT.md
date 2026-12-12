@@ -2,6 +2,11 @@
 
 This repository is configured as one Render Node web service. It serves the customer, staff, and admin pages together with the API, so frontend requests stay on the same domain.
 
+## Repository layout
+
+- `frontend/` contains the customer, staff, and admin pages, shared browser assets, and images.
+- `backend/` contains the Node.js server, database connection, and migrations. The server serves static files from `frontend/`.
+
 ## Before you deploy
 
 1. Push this repository to a Git provider that Render can access.

@@ -1,6 +1,7 @@
 const fs = require('fs');
+const path = require('path');
 
-const filePath = 'C:/Users/Ardeen/OneDrive/Documents/Jolies Pizza/Customer/home.html';
+const filePath = path.join(__dirname, '..', 'Customer', 'home.html');
 let text = fs.readFileSync(filePath, 'utf8');
 
 const pattern = /\/\* =====================================================\n\s*CHECKOUT\n\s*\*{1,}\/\s*[\s\S]*?\/\* =====================================================\n\s*SCROLL TO MENU\n\s*\*{1,}\/\s*/;
@@ -71,36 +72,36 @@ const replacement = `/* =====================================================
 
                 const detail = item.detail || (item.name.includes("Pizza") ? '12" • Regular' : item.name.includes("Fries") ? "Solo" : "Regular");
 
-                const itemHTML = `
+                const itemHTML = \`
 
             <div class="checkout-item">
 
                 <img
                     class="checkout-item-image"
-                    src="${image}"
+                    src="\${image}"
                     alt="${escapeHtml(item.name)}"
                 >
 
                 <div class="checkout-item-info">
 
                     <strong>
-                        ${escapeHtml(item.name)}
+                        \${escapeHtml(item.name)}
                     </strong>
 
                     <small>
-                        ${escapeHtml(detail)}
-                        × ${quantity}
+                        \${escapeHtml(detail)}
+                        × \${quantity}
                     </small>
 
                 </div>
 
                 <strong class="checkout-item-price">
-                    ₱${money(total)}
+                    ₱\${money(total)}
                 </strong>
 
             </div>
 
-        `;
+        \`;
 
                 container.insertAdjacentHTML("beforeend", itemHTML);
             });
@@ -125,15 +126,15 @@ const replacement = `/* =====================================================
             const totalElement = document.getElementById("checkoutTotal");
 
             if (subtotalElement) {
-                subtotalElement.textContent = `₱${money(subtotal)}`;
+                subtotalElement.textContent = \`₱\${money(subtotal)}\`;
             }
 
             if (deliveryElement) {
-                deliveryElement.textContent = `₱${money(deliveryFee)}`;
+                deliveryElement.textContent = \`₱\${money(deliveryFee)}\`;
             }
 
             if (totalElement) {
-                totalElement.textContent = `₱${money(total)}`;
+                totalElement.textContent = \`₱\${money(total)}\`;
             }
         }
 
@@ -212,7 +213,7 @@ const replacement = `/* =====================================================
 
             localStorage.setItem("joliesPizzaLatestOrder", JSON.stringify(order));
             closeCheckoutModal();
-            showToast(`Order ${order.orderId} placed successfully!`);
+            showToast(\`Order \${order.orderId} placed successfully!\`);
         }
 
 
