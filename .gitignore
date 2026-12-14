@@ -10,6 +10,9 @@ node_modules/
 # Java JDK directory
 oracleJdk-27/
 
+# Local duplicate Git repository kept as a backup
+.git - Copy/
+
 # Logs
 *.log
 
@@ -34,3 +37,6 @@ node_modules/
 .env
 .env.*
 !.env.example
+
+# Preserved local copy of duplicate repository metadata
+.git-copy-archive/

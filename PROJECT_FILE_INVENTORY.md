@@ -1,0 +1,242 @@
+# Project file inventory
+
+This inventory lists the 209 application and deployment files currently in the project. Local dependency folders, the preserved repository archive, and secret environment files are excluded.
+
+## What belongs where
+
+- `FRONTEND/` contains the customer, staff, and admin pages, styles, scripts, shared assets, and images. The backend serves this directory at the website root.
+- `BACKEND/` contains the Node.js API, database connection, package files, SQL migrations, and setup guides.
+- Root files contain deployment and editor configuration.
+
+## Complete file list
+
+### Root project configuration (4)
+
+- `.gitignore`
+- `.hintrc`
+- `RENDER_DEPLOYMENT.md`
+- `render.yaml`
+
+### BACKEND (12)
+
+- `BACKEND/.env.example`
+- `BACKEND/.gitignore`
+- `BACKEND/db.js`
+- `BACKEND/DELIVERY_TRACKING_SETUP.md`
+- `BACKEND/migrations/001_add_paymongo_payment_fields.sql`
+- `BACKEND/migrations/002_add_delivery_tracking.sql`
+- `BACKEND/migrations/003_add_delivery_assignments.sql`
+- `BACKEND/package-lock.json`
+- `BACKEND/package.json`
+- `BACKEND/PAYMONGO_SETUP.md`
+- `BACKEND/seed-menu.js`
+- `BACKEND/server.js`
+
+### FRONTEND (193)
+
+- `FRONTEND/Admin/admin-live-data.js`
+- `FRONTEND/Admin/admin-sidebar-toggle.js`
+- `FRONTEND/Admin/admin-sidebar.css`
+- `FRONTEND/Admin/admin-sidebar.js`
+- `FRONTEND/Admin/categories-backend.js`
+- `FRONTEND/Admin/categories.css`
+- `FRONTEND/Admin/categories.html`
+- `FRONTEND/Admin/dashboard.css`
+- `FRONTEND/Admin/dashboard.html`
+- `FRONTEND/Admin/delivery-tracking-backend.js`
+- `FRONTEND/Admin/delivery-tracking.css`
+- `FRONTEND/Admin/delivery-tracking.html`
+- `FRONTEND/Admin/inventory overview.css`
+- `FRONTEND/Admin/inventory overview.html`
+- `FRONTEND/Admin/inventory stock-in.css`
+- `FRONTEND/Admin/inventory stock-in.html`
+- `FRONTEND/Admin/inventory stock-items.css`
+- `FRONTEND/Admin/inventory stock-items.html`
+- `FRONTEND/Admin/inventory stock-out.css`
+- `FRONTEND/Admin/inventory stock-out.html`
+- `FRONTEND/Admin/menu-management-backend.js`
+- `FRONTEND/Admin/menu-management.css`
+- `FRONTEND/Admin/menu-management.html`
+- `FRONTEND/Admin/notifications.css`
+- `FRONTEND/Admin/notifications.html`
+- `FRONTEND/Admin/online-payments.css`
+- `FRONTEND/Admin/online-payments.html`
+- `FRONTEND/Admin/orders-history.js`
+- `FRONTEND/Admin/orders.css`
+- `FRONTEND/Admin/orders.html`
+- `FRONTEND/Admin/payment-history.js`
+- `FRONTEND/Admin/reports.css`
+- `FRONTEND/Admin/reports.html`
+- `FRONTEND/Admin/settings.css`
+- `FRONTEND/Admin/settings.html`
+- `FRONTEND/Admin/sidebar-icons.js`
+- `FRONTEND/Admin/staff-management-backend.js`
+- `FRONTEND/Admin/staff-management.css`
+- `FRONTEND/Admin/staff-management.html`
+- `FRONTEND/Customer/about-us.css`
+- `FRONTEND/Customer/about-us.html`
+- `FRONTEND/Customer/contact.css`
+- `FRONTEND/Customer/contact.html`
+- `FRONTEND/Customer/customer-header.css`
+- `FRONTEND/Customer/google-maps-loader.js`
+- `FRONTEND/Customer/header.js`
+- `FRONTEND/Customer/home.css`
+- `FRONTEND/Customer/home.html`
+- `FRONTEND/Customer/menus.css`
+- `FRONTEND/Customer/menus.html`
+- `FRONTEND/Customer/my orders.css`
+- `FRONTEND/Customer/my orders.html`
+- `FRONTEND/Customer/payment-availability.js`
+- `FRONTEND/Customer/payment-result.html`
+- `FRONTEND/Customer/profile.css`
+- `FRONTEND/Customer/profile.html`
+- `FRONTEND/Customer/profile.js`
+- `FRONTEND/Customer/track-order.css`
+- `FRONTEND/Customer/track-order.html`
+- `FRONTEND/Customer/track-order.js`
+- `FRONTEND/google-auth.js`
+- `FRONTEND/images/about-us BG.png`
+- `FRONTEND/images/about-us BG.webp`
+- `FRONTEND/images/All Cheese.png`
+- `FRONTEND/images/All Cheese.webp`
+- `FRONTEND/images/All_Meat_Overload.png`
+- `FRONTEND/images/background.png`
+- `FRONTEND/images/background.webp`
+- `FRONTEND/images/Bacon & Mashroom.png`
+- `FRONTEND/images/Bacon & Mashroom.webp`
+- `FRONTEND/images/Bacon_Egg.png`
+- `FRONTEND/images/Beef_Mushroom.png`
+- `FRONTEND/images/BG for customer.png`
+- `FRONTEND/images/BG for customer.webp`
+- `FRONTEND/images/Blue_Lemonade.png`
+- `FRONTEND/images/Bolognese Feast.png`
+- `FRONTEND/images/Bolognese Feast.webp`
+- `FRONTEND/images/Bruno_Overload.png`
+- `FRONTEND/images/Burger_Solo_Flavored_Fries.png`
+- `FRONTEND/images/Burger.png`
+- `FRONTEND/images/Caramel_Macchiato.png`
+- `FRONTEND/images/Caramel_Milk_Tea.png`
+- `FRONTEND/images/Carbonara.png`
+- `FRONTEND/images/Carbonara.webp`
+- `FRONTEND/images/Cheese_Burger_Solo_Flavored_Fries.png`
+- `FRONTEND/images/Cheese_Burger_Solo_Lily_Fries.png`
+- `FRONTEND/images/Cheese_Burger.png`
+- `FRONTEND/images/cheesy fries.png`
+- `FRONTEND/images/cheesy fries.webp`
+- `FRONTEND/images/Cheesy_Garlic.png`
+- `FRONTEND/images/Cheesy_Pesto.png`
+- `FRONTEND/images/Cheesy_Tuna_Pesto.png`
+- `FRONTEND/images/Chocolate_Milk_Tea.png`
+- `FRONTEND/images/Chocolate_Milkshake.png`
+- `FRONTEND/images/Chuckie_Overload.png`
+- `FRONTEND/images/coke.png`
+- `FRONTEND/images/coke.webp`
+- `FRONTEND/images/Cookies_Cream.png`
+- `FRONTEND/images/Cucumber_Lemonade.png`
+- `FRONTEND/images/Cucumber_Milkshake.png`
+- `FRONTEND/images/Dark_Chocolate_Milk_Tea.png`
+- `FRONTEND/images/French_Fries_w_Garlic_Mayo.png`
+- `FRONTEND/images/Garlic Fries.png`
+- `FRONTEND/images/Garlic Fries.webp`
+- `FRONTEND/images/Garlic_Bread.png`
+- `FRONTEND/images/Ham_Cheese.png`
+- `FRONTEND/images/Ham_Pineapple.png`
+- `FRONTEND/images/Hawaiian_Superstar.png`
+- `FRONTEND/images/Hawaiian.png`
+- `FRONTEND/images/Hawaiian.webp`
+- `FRONTEND/images/Herb-Garlic Bread.png`
+- `FRONTEND/images/Herb-Garlic Bread.webp`
+- `FRONTEND/images/Iced_Tea.png`
+- `FRONTEND/images/Lettuce_Salad.png`
+- `FRONTEND/images/Liempo.png`
+- `FRONTEND/images/lily fries.png`
+- `FRONTEND/images/lily fries.webp`
+- `FRONTEND/images/Lily_Fries.png`
+- `FRONTEND/images/logo.png`
+- `FRONTEND/images/logo.webp`
+- `FRONTEND/images/logoadmin.png`
+- `FRONTEND/images/logoadmin.webp`
+- `FRONTEND/images/logostaff.png`
+- `FRONTEND/images/logostaff.webp`
+- `FRONTEND/images/Lumpia_10_pcs.png`
+- `FRONTEND/images/Mango_Graham.png`
+- `FRONTEND/images/Mango.png`
+- `FRONTEND/images/Matcha_Milk_Tea.png`
+- `FRONTEND/images/Meatballs.png`
+- `FRONTEND/images/Meaty_Garlic.png`
+- `FRONTEND/images/Nachos_Overload.png`
+- `FRONTEND/images/nachos.png`
+- `FRONTEND/images/nachos.webp`
+- `FRONTEND/images/Okinawa_Milk_Tea.png`
+- `FRONTEND/images/Oreo_Milk_Tea.png`
+- `FRONTEND/images/Pepperoni.png`
+- `FRONTEND/images/Pepperoni.webp`
+- `FRONTEND/images/Pink_Lemonade.png`
+- `FRONTEND/images/Potato_Chips.png`
+- `FRONTEND/images/Red_Velvet_Milk_Tea.png`
+- `FRONTEND/images/Rocksalt_Latte.png`
+- `FRONTEND/images/Sama_All.png`
+- `FRONTEND/images/Spaghetti.png`
+- `FRONTEND/images/Spam_Egg.png`
+- `FRONTEND/images/Spanish_Latte.png`
+- `FRONTEND/images/Tapa_Egg.png`
+- `FRONTEND/images/Tocino_Egg.png`
+- `FRONTEND/images/Tuna Carbonara.png`
+- `FRONTEND/images/Tuna Carbonara.webp`
+- `FRONTEND/images/Tuna Pesto Pasta.png`
+- `FRONTEND/images/Tuna Pesto Pasta.webp`
+- `FRONTEND/images/Tuna.png`
+- `FRONTEND/images/Veggie.png`
+- `FRONTEND/images/venue.png`
+- `FRONTEND/images/Wintermelon_Milk_Tea.png`
+- `FRONTEND/login.css`
+- `FRONTEND/login.html`
+- `FRONTEND/login.js`
+- `FRONTEND/shared/responsive.css`
+- `FRONTEND/shared/site-config.js`
+- `FRONTEND/signup.css`
+- `FRONTEND/signup.html`
+- `FRONTEND/signup.js`
+- `FRONTEND/Staff/dashboard.css`
+- `FRONTEND/Staff/dashboard.html`
+- `FRONTEND/Staff/dashboard.js`
+- `FRONTEND/Staff/delivery-tracking.css`
+- `FRONTEND/Staff/delivery-tracking.html`
+- `FRONTEND/Staff/delivery-tracking.js`
+- `FRONTEND/Staff/inventory.css`
+- `FRONTEND/Staff/inventory.html`
+- `FRONTEND/Staff/menu-add-out.css`
+- `FRONTEND/Staff/menu-add-out.html`
+- `FRONTEND/Staff/notifications.css`
+- `FRONTEND/Staff/notifications.html`
+- `FRONTEND/Staff/orders.css`
+- `FRONTEND/Staff/orders.html`
+- `FRONTEND/Staff/payment-history.js`
+- `FRONTEND/Staff/payments.css`
+- `FRONTEND/Staff/payments.html`
+- `FRONTEND/Staff/profile.css`
+- `FRONTEND/Staff/profile.html`
+- `FRONTEND/Staff/reports.css`
+- `FRONTEND/Staff/reports.html`
+- `FRONTEND/Staff/reports.js`
+- `FRONTEND/Staff/sidebar-toggle.css`
+- `FRONTEND/Staff/staff-session.js`
+- `FRONTEND/Staff/staff-sidebar-profile.js`
+- `FRONTEND/Staff/staff-sidebar.css`
+- `FRONTEND/Staff/staff-sidebar.js`
+- `FRONTEND/Staff/walk-in.css`
+- `FRONTEND/Staff/walk-in.html`
+- `FRONTEND/Staff/walk-in.js`
+
+## Removed from the active project
+
+- Root `package.json` and `package-lock.json`: duplicated `BACKEND` dependency metadata and were not used by the Render configuration.
+- `patch-home-checkout.js`: a one-time local patch script with a hard-coded computer-specific file path; no page or deployment uses it.
+- `.git - Copy/`: duplicate Git metadata, moved to the ignored local archive `.git-copy-archive/` to preserve it without treating it as application code.
+
+## Kept outside the deploy inventory
+
+- `node_modules/` directories are installed dependencies, ignored by Git and rebuilt from `BACKEND/package-lock.json`.
+- `oracleJdk-27/` is a local Java runtime and is ignored by Git.
+- `.env` files contain local secrets and are excluded; `BACKEND/.env.example` is the safe template.
+- Image files are retained because menu images may be referenced by database records at runtime, even when a code search cannot find a literal reference.

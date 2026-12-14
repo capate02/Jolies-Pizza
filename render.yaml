@@ -3,8 +3,8 @@ services:
     name: jolies-pizza
     runtime: node
     plan: free
-    buildCommand: npm ci --prefix backend
-    startCommand: npm --prefix backend start
+    buildCommand: npm ci --prefix BACKEND
+    startCommand: npm --prefix BACKEND start
     healthCheckPath: /healthz
     envVars:
       - key: NODE_ENV

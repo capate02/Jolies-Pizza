@@ -14,7 +14,7 @@ existing `customer_orders` table; it does not replace or delete order data.
 
 ## Configure the backend
 
-Create `backend/.env` using [`.env.example`](./.env.example) as a template.
+Create `BACKEND/.env` using [`.env.example`](./.env.example) as a template.
 Set the database connection values and provide PayMongo **test-mode** values. The `pk_test_` public key is not used by this integration; Checkout Sessions are created on the backend using the secret key:
 
 - `PAYMONGO_SECRET_KEY` — the test secret key beginning with `sk_test_` (not `pk_test_`).
@@ -23,7 +23,7 @@ Set the database connection values and provide PayMongo **test-mode** values. Th
 - `APP_BASE_URL` — the public origin serving this application. For deployed
   checkout and webhooks, it must be an HTTPS origin reachable by PayMongo.
 
-Never place PayMongo secrets in customer-side files or commit `backend/.env`. Use the PayMongo dashboard's **Settings → Product Settings → Developers** page to copy the secret test key. Keep `.env.example` as a placeholder template.
+Never place PayMongo secrets in customer-side files or commit `BACKEND/.env`. Use the PayMongo dashboard's **Settings → Product Settings → Developers** page to copy the secret test key. Keep `.env.example` as a placeholder template.
 
 ## Register the webhook
 

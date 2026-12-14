@@ -4,11 +4,11 @@
    Pure Node.js HTTP server (no Express.js)
 ========================================================= */
 
-require("dotenv").config();
+const path = require("path");
+require("dotenv").config({ path: path.join(__dirname, ".env") });
 
 const http = require("http");
 const fs = require("fs");
-const path = require("path");
 const crypto = require("crypto");
 const mysql = require("mysql2/promise");
 const bcrypt = require("bcryptjs");
@@ -170,7 +170,7 @@ async function getGooglePublicKeys() {
 
 async function verifyGoogleIdToken(idToken, expectedNonce) {
     const clientId = String(process.env.GOOGLE_CLIENT_ID || "").trim();
-    if (!clientId) throw new Error("Google sign-in is not configured. Add GOOGLE_CLIENT_ID to backend/.env.");
+    if (!clientId) throw new Error("Google sign-in is not configured. Add GOOGLE_CLIENT_ID to BACKEND/.env.");
 
     const parts = String(idToken || "").split(".");
     if (parts.length !== 3) throw new Error("Google returned an invalid sign-in token.");
@@ -2917,6 +2917,7 @@ async function createOrder(body, { walkIn = false, receivedByEmail = null } = {}
 ========================================================= */
 
 const PROJECT_ROOT = path.resolve(__dirname, "..");
+const FRONTEND_ROOT = path.join(PROJECT_ROOT, "FRONTEND");
 
 const mimeTypes = {
     ".html": "text/html; charset=utf-8",
@@ -2948,11 +2949,11 @@ function serveFile(req, res) {
         requestPath = "/login.html";
     }
 
-    const filePath = path.resolve(PROJECT_ROOT, "." + requestPath);
+    const filePath = path.resolve(FRONTEND_ROOT, "." + requestPath);
 
     if (
-        filePath !== PROJECT_ROOT &&
-        !filePath.startsWith(PROJECT_ROOT + path.sep)
+        filePath !== FRONTEND_ROOT &&
+        !filePath.startsWith(FRONTEND_ROOT + path.sep)
     ) {
         res.writeHead(403);
         return res.end("403 - Forbidden");

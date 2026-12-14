@@ -2,6 +2,14 @@
 
 This repository is configured as one Render Node web service. It serves the customer, staff, and admin pages together with the API, so frontend requests stay on the same domain.
 
+## Project folders
+
+- `FRONTEND/` holds the browser pages and their styles, scripts, shared files, and images.
+- `BACKEND/` holds the Node.js server, database integration, migrations, and backend dependencies.
+- The server publishes `FRONTEND/` from the site root, so page URLs such as `/Customer/home.html` remain valid.
+
+For local development, install dependencies and start the server from the backend folder (`cd BACKEND`, then `npm ci` and `npm start`). Store local database and integration settings in `BACKEND/.env`, based on `BACKEND/.env.example`.
+
 ## Before you deploy
 
 1. Push this repository to a Git provider that Render can access.
@@ -23,7 +31,7 @@ Add these in the Render service's **Environment** page if the matching feature i
 
 - `GOOGLE_CLIENT_ID` for Google sign-in. In Google Cloud Console, add the exact deployed HTTPS origin (for example, `https://your-service.onrender.com`) to **Authorized JavaScript origins** for this OAuth Web client. The screenshot's `Error 400: origin_mismatch` is fixed by that provider-side origin registration; a code change cannot authorize an unregistered domain.
 - `GOOGLE_MAPS_API_KEY` for delivery maps. Restrict the browser key to the deployed domain and the required Maps APIs.
-- `PAYMONGO_SECRET_KEY` and `PAYMONGO_WEBHOOK_SECRET` for customer GCash checkout. Use a PayMongo secret key (`sk_test_…` or `sk_live_…`), configure the `checkout_session.payment.paid` webhook to `https://your-service.onrender.com/api/webhooks/paymongo`, and apply the payment-field migration in `backend/migrations/001_add_paymongo_payment_fields.sql` to the production database before accepting orders.
+- `PAYMONGO_SECRET_KEY` and `PAYMONGO_WEBHOOK_SECRET` for customer GCash checkout. Use a PayMongo secret key (`sk_test_…` or `sk_live_…`), configure the `checkout_session.payment.paid` webhook to `https://your-service.onrender.com/api/webhooks/paymongo`, and apply the payment-field migration in `BACKEND/migrations/001_add_paymongo_payment_fields.sql` to the production database before accepting orders.
 - `GCASH_ACCOUNT_NAME`, `GCASH_ACCOUNT_NUMBER`, and `GCASH_QR_IMAGE_URL` for staff walk-in GCash instructions.
 
 Never put secret keys in the customer, staff, or admin HTML/JavaScript files.

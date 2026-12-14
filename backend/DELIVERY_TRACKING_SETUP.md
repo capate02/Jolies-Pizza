@@ -18,7 +18,7 @@ migration changes or deletes existing orders.
 ## Google Maps
 
 Create a Google Maps JavaScript API browser key and set it as
-`GOOGLE_MAPS_API_KEY` in `backend/.env` (see [`.env.example`](./.env.example)).
+`GOOGLE_MAPS_API_KEY` in `BACKEND/.env` (see [`.env.example`](./.env.example)).
 Enable Maps JavaScript API, Geocoding API, and Directions API (Legacy) in the
 associated Google Cloud project and configure billing. The server returns this browser key
 to the pages; it is not a server secret. Restrict the key to your exact website
