@@ -1,12 +1,12 @@
 # Project file inventory
 
-This inventory lists the 209 application and deployment files currently in the project. Local dependency folders, the preserved repository archive, and secret environment files are excluded.
+This inventory lists 210 application, deployment, and editor configuration files. Installed dependencies and local secret files are excluded.
 
-## What belongs where
+## Structure
 
-- `FRONTEND/` contains the customer, staff, and admin pages, styles, scripts, shared assets, and images. The backend serves this directory at the website root.
-- `BACKEND/` contains the Node.js API, database connection, package files, SQL migrations, and setup guides.
-- Root files contain deployment and editor configuration.
+- `FRONTEND/`: all admin, staff, customer, login, signup, image, and shared browser files.
+- `BACKEND/`: the Node.js API, database code, migrations, setup documentation, and dependency files.
+- Root: Render configuration, deployment notes, and editor/Git settings.
 
 ## Complete file list
 
@@ -32,7 +32,7 @@ This inventory lists the 209 application and deployment files currently in the p
 - `BACKEND/seed-menu.js`
 - `BACKEND/server.js`
 
-### FRONTEND (193)
+### FRONTEND (194)
 
 - `FRONTEND/Admin/admin-live-data.js`
 - `FRONTEND/Admin/admin-sidebar-toggle.js`
@@ -227,16 +227,18 @@ This inventory lists the 209 application and deployment files currently in the p
 - `FRONTEND/Staff/walk-in.css`
 - `FRONTEND/Staff/walk-in.html`
 - `FRONTEND/Staff/walk-in.js`
+- `FRONTEND/vercel.json`
 
-## Removed from the active project
+## Removed as unused or duplicate
 
-- Root `package.json` and `package-lock.json`: duplicated `BACKEND` dependency metadata and were not used by the Render configuration.
-- `patch-home-checkout.js`: a one-time local patch script with a hard-coded computer-specific file path; no page or deployment uses it.
-- `.git - Copy/`: duplicate Git metadata, moved to the ignored local archive `.git-copy-archive/` to preserve it without treating it as application code.
+- Root `package.json` and `package-lock.json`: duplicate dependency manifests; Render installs from `BACKEND/package-lock.json`.
+- `patch-home-checkout.js`: a one-time hard-coded patch utility, not used at runtime.
+- `.git - Copy/` and its local archive: duplicate repository metadata, not application source.
+- Root `node_modules/`: duplicate dependencies; the backend installation is under `BACKEND/`.
+- `oracleJdk-27/`: Java runtime unused by this Node.js project.
 
-## Kept outside the deploy inventory
+## Retained dependencies and assets
 
-- `node_modules/` directories are installed dependencies, ignored by Git and rebuilt from `BACKEND/package-lock.json`.
-- `oracleJdk-27/` is a local Java runtime and is ignored by Git.
-- `.env` files contain local secrets and are excluded; `BACKEND/.env.example` is the safe template.
-- Image files are retained because menu images may be referenced by database records at runtime, even when a code search cannot find a literal reference.
+- `BACKEND/node_modules/` is generated locally and ignored by Git; Render installs locked dependencies from `BACKEND/package-lock.json`.
+- `BACKEND/.env` is local-only and ignored. `BACKEND/.env.example` uses placeholders.
+- Images are kept because menu image paths can come from database records at runtime.

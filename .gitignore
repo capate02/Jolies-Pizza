@@ -1,42 +1,18 @@
-# Node.js dependencies
+# Dependencies
 node_modules/
 **/node_modules/
 
-# Environment files and secrets
+# Local secrets
 .env
 .env.*
 !.env.example
 
-# Java JDK directory
+# Local runtimes and duplicate repository archive
 oracleJdk-27/
-
-# Local duplicate Git repository kept as a backup
+.git-copy-archive/
 .git - Copy/
 
-# Logs
+# Generated and OS files
 *.log
-
-# OS files
 .DS_Store
 Thumbs.db
-node_modules/
-**/node_modules/
-oracleJdk-27/
-.env
-.env.*
-!.env.example
-
-# Java runtime files - do not upload
-oracleJdk-27/
-
-# Node.js dependencies
-node_modules/
-**/node_modules/
-
-# Environment variables and secrets
-.env
-.env.*
-!.env.example
-
-# Preserved local copy of duplicate repository metadata
-.git-copy-archive/

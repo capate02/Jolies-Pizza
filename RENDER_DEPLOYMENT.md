@@ -1,41 +1,36 @@
-# Deploy Jolie's Pizza to Render
-
-This repository is configured as one Render Node web service. It serves the customer, staff, and admin pages together with the API, so frontend requests stay on the same domain.
+# Jolie's Pizza deployment
 
 ## Project folders
 
-- `FRONTEND/` holds the browser pages and their styles, scripts, shared files, and images.
-- `BACKEND/` holds the Node.js server, database integration, migrations, and backend dependencies.
-- The server publishes `FRONTEND/` from the site root, so page URLs such as `/Customer/home.html` remain valid.
+- `FRONTEND/` contains the admin, staff, and customer pages, browser scripts, styles, shared files, and images.
+- `BACKEND/` contains the Node.js API, MySQL connection, migrations, dependency manifest, and local environment template.
+- The backend serves `FRONTEND/` from the website root, preserving URLs such as `/Customer/home.html` and `/login.html`.
 
-For local development, install dependencies and start the server from the backend folder (`cd BACKEND`, then `npm ci` and `npm start`). Store local database and integration settings in `BACKEND/.env`, based on `BACKEND/.env.example`.
+## Run locally
 
-## Before you deploy
+From the project root, run `npm ci --prefix BACKEND`, create `BACKEND/.env` using `BACKEND/.env.example` as a template, then start the server with `npm --prefix BACKEND start`. Fill in the database and optional integration values in the local `.env`; never commit it.
 
-1. Push this repository to a Git provider that Render can access.
-2. Create a MySQL database reachable from the Render service. For a Render-hosted database, follow Render's [MySQL deployment guide](https://render.com/docs/deploy-mysql) and keep the database private to the same Render workspace. The database needs persistent storage.
-3. Import the existing Jolie's Pizza database into the new MySQL database if you want to keep your current users, menu, orders, and business data. This project does not include a full SQL dump of the existing database.
+## Deploy the API and site to Render
 
-## Create the Render service
+The root `render.yaml` configures one Node web service. Connect the repository to Render as a Blueprint and let it use the commands in that file. Add the database connection values and optional integration secrets in Render's Environment settings. `APP_BASE_URL` should be the public URL where customers use the site. The service health check is `/healthz`.
 
-1. In Render, choose **New → Blueprint** and connect this repository.
-2. Render reads `render.yaml` and creates the `jolies-pizza` web service.
-3. When prompted, enter `APP_BASE_URL` as the final HTTPS URL Render assigns to the service, and provide the database host, username, and password. Keep the database host private; do not expose database credentials in frontend files or commit them to Git.
-4. Set the optional integration environment values below in the Render service before relying on those features. Wait for the deploy and confirm the service health check at `/healthz` succeeds.
+The service expects the existing Jolie's Pizza MySQL tables. Apply database migrations when instructed below and retain a database backup before schema changes.
 
-The Blueprint uses the `free` web service plan to make initial setup straightforward. Free web services can spin down when idle; choose a paid plan in Render if the restaurant needs the service to stay continuously available.
+## Optional static frontend on Vercel
+
+`FRONTEND/vercel.json` can proxy API and health requests to `https://jolies-pizza.onrender.com` and route `/` to `login.html`. If using this option, set the Vercel project's root directory to `FRONTEND` and framework preset to Other. Set Render's `APP_BASE_URL` to the Vercel production URL, and add that domain to Google OAuth's authorized JavaScript origins.
+
+The Render service alone can also serve the frontend, so a separate Vercel deployment is optional.
 
 ## Optional integrations
 
-Add these in the Render service's **Environment** page if the matching feature is needed:
+- `GOOGLE_CLIENT_ID`: Google sign-in. Add the deployed customer website origin to the OAuth client's authorized JavaScript origins.
+- `GOOGLE_MAPS_API_KEY`: customer and staff delivery maps. Restrict it to the deployed website and required APIs.
+- `PAYMONGO_SECRET_KEY` and `PAYMONGO_WEBHOOK_SECRET`: GCash checkout. Configure the `checkout_session.payment.paid` webhook at `https://your-service.onrender.com/api/webhooks/paymongo` and apply `BACKEND/migrations/001_add_paymongo_payment_fields.sql` before accepting payments.
+- `GCASH_ACCOUNT_NAME`, `GCASH_ACCOUNT_NUMBER`, and `GCASH_QR_IMAGE_URL`: staff walk-in GCash instructions.
 
-- `GOOGLE_CLIENT_ID` for Google sign-in. In Google Cloud Console, add the exact deployed HTTPS origin (for example, `https://your-service.onrender.com`) to **Authorized JavaScript origins** for this OAuth Web client. The screenshot's `Error 400: origin_mismatch` is fixed by that provider-side origin registration; a code change cannot authorize an unregistered domain.
-- `GOOGLE_MAPS_API_KEY` for delivery maps. Restrict the browser key to the deployed domain and the required Maps APIs.
-- `PAYMONGO_SECRET_KEY` and `PAYMONGO_WEBHOOK_SECRET` for customer GCash checkout. Use a PayMongo secret key (`sk_test_…` or `sk_live_…`), configure the `checkout_session.payment.paid` webhook to `https://your-service.onrender.com/api/webhooks/paymongo`, and apply the payment-field migration in `BACKEND/migrations/001_add_paymongo_payment_fields.sql` to the production database before accepting orders.
-- `GCASH_ACCOUNT_NAME`, `GCASH_ACCOUNT_NUMBER`, and `GCASH_QR_IMAGE_URL` for staff walk-in GCash instructions.
+Never put secret keys in customer, staff, or admin files. The sample values in `BACKEND/.env.example` are placeholders.
 
-Never put secret keys in the customer, staff, or admin HTML/JavaScript files.
+## Redeploy
 
-## Redeploying
-
-Render deploys updates from the connected Git branch. Push changes to that branch, then review the service's deploy log if a build or startup fails. The service requires the pre-existing core MySQL tables; startup migrations add the app's newer feature tables and columns.
+Push the finalized changes to the branch connected to Render, then review the deployment log and confirm `/healthz` responds successfully. The Render dashboard must be connected to the same GitHub repository and branch that contains the finalized `FRONTEND/` and `BACKEND/` folders.
